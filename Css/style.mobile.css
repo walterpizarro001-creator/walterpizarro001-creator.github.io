@@ -29,12 +29,12 @@
   /* Cuando la rosa se mueve a la esquina */
   #tree-container.move-and-scale,
   body .tree-container.move-and-scale {
-    width: 144px !important;
-    height: 156px !important;
-    min-width: 144px !important;
-    min-height: 156px !important;
-    max-width: 144px !important;
-    max-height: 156px !important;
+    width: 18vw !important;
+    height: 19.5vw !important;
+    min-width: 69px !important;
+    min-height: 75px !important;
+    max-width: 111px !important;
+    max-height: 120px !important;
     top: 5px !important;
     right: 5px !important;
     left: auto !important;
@@ -50,9 +50,9 @@
     transform: translateX(-50%);
     max-width: calc(100% - 1cm) !important;
     width: calc(100% - 1cm) !important;
-    padding: 1.5em 1.5cm !important;
-    padding-left: 1.5cm !important;
-    padding-right: 1.5cm !important;
+    padding: 1.2em 0.8cm !important;
+    padding-left: 0.8cm !important;
+    padding-right: 0.8cm !important;
     font-size: 1.05rem;
     text-align: center;
     color: #000000;
@@ -70,7 +70,7 @@
     left: auto;
     bottom: auto;
     transform: none;
-    font-size: 0.83rem;
+    font-size: 1rem;
     color: #e60026;
     opacity: 0;
     z-index: 5;
@@ -83,10 +83,10 @@
   .countdown {
     position: fixed;
     left: 50%;
-    top: calc(3vh + 1cm);
+    top: 3vh;
     bottom: auto;
     transform: translateX(-50%);
-    font-size: 1.95rem;
+    font-size: 0.9rem;
     min-width: 60vw;
     max-width: 92vw;
     text-align: center;
@@ -115,8 +115,8 @@
 
   /* Dialogue content */
   .dialogue-content {
-    font-size: 2.1rem;
-    line-height: 1.75;
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 
   /* Purple decorative line in dialogue */
@@ -129,10 +129,10 @@
 
   /* Next arrow button "Tap aqui mi corazon" */
   .next-arrow {
-    font-size: 1rem;
+    font-size: 0.21rem;
     padding: 0.6em 1.2em;
     right: 1em;
-    bottom: calc(1em - 1cm);
+    bottom: calc(0.1em - 0.8cm);
     min-height: 44px; /* Touch target size for mobile */
     display: flex;
     align-items: center;
@@ -141,18 +141,20 @@
 
   /* Hat decoration */
   .hat-decoration {
-    width: 244px;
-    top: calc(7vw - 70px + 1cm);
-    left: calc(50% - 46vw - 40px - 0.5cm);
+    width: 28vw;
+    max-width: 180px;
+    min-width: 100px;
+    top: calc(7vw + 0.2cm) !important;
+    left: calc(50% - 46vw - 0.5cm) !important;
   }
 
   /* Decorative tree on the side */
   .decorative-tree {
     display: block !important;
-    max-width: 120%;
-    right: -10%;
+    max-width: 100%;
+    right: -5%;
     top: auto;
-    bottom: -1cm;
+    bottom: 3.5cm !important;
     z-index: 1 !important;
   }
 
@@ -222,19 +224,19 @@
 /* Override específico para asegurar que la rosa pequeña funcione */
 @media (max-width: 768px) {
   #tree-container.tree-container.move-and-scale {
-    width: 144px !important;
-    height: 156px !important;
-    min-width: 144px !important;
-    min-height: 156px !important;
-    max-width: 144px !important;
-    max-height: 156px !important;
+    width: 18vw !important;
+    height: 19.5vw !important;
+    min-width: 69px !important;
+    min-height: 75px !important;
+    max-width: 111px !important;
+    max-height: 120px !important;
   }
   
   /* Override para el cuadro de diálogo con padding */
   body #dedication-text.dedication-text {
     max-width: calc(100% - 1cm) !important;
     width: calc(100% - 1cm) !important;
-    padding: 1.5em 1.5cm !important;
+    padding: 1.2em 0.8cm !important;
     box-sizing: border-box !important;
   }
 }
