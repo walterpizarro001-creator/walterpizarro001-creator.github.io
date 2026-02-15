@@ -1,0 +1,241 @@
+/*© Zero - Código libre no comercial*/
+
+/* Mobile-only styles wrapped in media queries */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  .tree-container {
+    width: 75vw !important;
+    height: 80vw !important;
+    max-width: 380px;
+    max-height: 410px;
+    min-width: 280px;
+    min-height: 300px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+
+  .tree-container svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Cuando la rosa se mueve a la esquina */
+  #tree-container.move-and-scale,
+  body .tree-container.move-and-scale {
+    width: 144px !important;
+    height: 156px !important;
+    min-width: 144px !important;
+    min-height: 156px !important;
+    max-width: 144px !important;
+    max-height: 156px !important;
+    top: 5px !important;
+    right: 5px !important;
+    left: auto !important;
+    transform: translate(0, 0) !important;
+    transition: all 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    z-index: 100 !important;
+  }
+
+  .dedication-text {
+    position: absolute;
+    top: 10vh;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 1cm) !important;
+    width: calc(100% - 1cm) !important;
+    padding: 1.5em 1.5cm !important;
+    padding-left: 1.5cm !important;
+    padding-right: 1.5cm !important;
+    font-size: 1.05rem;
+    text-align: center;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-line;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .signature {
+    position: static;
+    display: block;
+    margin: 2.2em auto 0 auto;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    font-size: 0.83rem;
+    color: #e60026;
+    opacity: 0;
+    z-index: 5;
+    white-space: pre;
+    pointer-events: none;
+    transition: opacity 0.7s;
+    text-align: center;
+  }
+
+  .countdown {
+    position: fixed;
+    left: 50%;
+    top: calc(3vh + 1cm);
+    bottom: auto;
+    transform: translateX(-50%);
+    font-size: 1.95rem;
+    min-width: 60vw;
+    max-width: 92vw;
+    text-align: center;
+    padding: 0.5em 0.7em;
+    border-radius: 1em;
+    background: #fff8;
+    box-shadow: 0 2px 8px #e6002611;
+    z-index: 6;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+    transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+    opacity: 0;
+    transform: translateX(-50%) translateY(-30px);
+  }
+
+  .countdown.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Ajusta los pétalos flotantes */
+  .floating-petal {
+    width: 13px;
+    height: 18px;
+  }
+
+  /* Dialogue content */
+  .dialogue-content {
+    font-size: 2.1rem;
+    line-height: 1.75;
+  }
+
+  /* Purple decorative line in dialogue */
+  .dedication-text::before {
+    width: 95%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0.4cm;
+  }
+
+  /* Next arrow button "Tap aqui mi corazon" */
+  .next-arrow {
+    font-size: 1rem;
+    padding: 0.6em 1.2em;
+    right: 1em;
+    bottom: calc(1em - 1cm);
+    min-height: 44px; /* Touch target size for mobile */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hat decoration */
+  .hat-decoration {
+    width: 244px;
+    top: calc(7vw - 70px + 1cm);
+    left: calc(50% - 46vw - 40px - 0.5cm);
+  }
+
+  /* Decorative tree on the side */
+  .decorative-tree {
+    display: block !important;
+    max-width: 120%;
+    right: -10%;
+    top: auto;
+    bottom: -1cm;
+    z-index: 1 !important;
+  }
+
+  /* Falling hearts from tree */
+  .falling-heart {
+    font-size: 2rem;
+    z-index: 2 !important;
+  }
+
+  /* Floating turtles */
+  .floating-turtle {
+    font-size: 2.5rem;
+  }
+}
+
+/* Extra small screens (narrow phones) */
+@media (max-width: 400px) {
+  .hat-decoration {
+    width: 100px;
+    top: calc(7vw - 60px);
+    left: calc(50% - 46vw - 30px);
+  }
+
+  .decorative-tree {
+    max-width: 130%;
+    bottom: 0;
+  }
+
+  .falling-heart {
+    font-size: 1.7rem;
+  }
+
+  .floating-turtle {
+    font-size: 2.2rem;
+  }
+
+  .next-arrow {
+    font-size: 0.9rem;
+    padding: 0.5em 1em;
+  }
+}
+
+/* Landscape orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .dedication-text {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 70vw;
+  }
+
+  .decorative-tree {
+    max-width: 100%;
+    top: auto;
+    bottom: 0;
+  }
+
+  .hat-decoration {
+    width: 110px;
+  }
+
+  .countdown {
+    bottom: 6vw;
+    font-size: 0.85rem;
+  }
+}
+
+/* Override específico para asegurar que la rosa pequeña funcione */
+@media (max-width: 768px) {
+  #tree-container.tree-container.move-and-scale {
+    width: 144px !important;
+    height: 156px !important;
+    min-width: 144px !important;
+    min-height: 156px !important;
+    max-width: 144px !important;
+    max-height: 156px !important;
+  }
+  
+  /* Override para el cuadro de diálogo con padding */
+  body #dedication-text.dedication-text {
+    max-width: calc(100% - 1cm) !important;
+    width: calc(100% - 1cm) !important;
+    padding: 1.5em 1.5cm !important;
+    box-sizing: border-box !important;
+  }
+}
+}
