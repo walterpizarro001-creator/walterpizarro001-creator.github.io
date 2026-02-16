@@ -213,6 +213,36 @@ body {
   50% { transform: scale(1.07); }
 }
 
+.prev-arrow {
+  position: absolute;
+  bottom: 15px;
+  left: calc(15px - 0.7cm);
+  padding: 0.5em 1em;
+  background: transparent;
+  border: none;
+  display: inline-block;
+  color: #888888;
+  font-size: 2.2rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-style: italic;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  text-align: center;
+}
+
+.prev-arrow.visible {
+  opacity: 1 !important;
+  pointer-events: auto;
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+.prev-arrow:hover {
+  color: #555555;
+  transform: scale(1.1);
+}
+
 @keyframes fadeInText {
   from { opacity: 0; }
   to { opacity: 1; }

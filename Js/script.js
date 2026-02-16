@@ -123,8 +123,16 @@ function createDialogueContent() {
   arrow.style.display = 'none';
   arrow.onclick = nextDialogue;
   
+  const prevArrow = document.createElement('div');
+  prevArrow.id = 'prev-arrow';
+  prevArrow.className = 'prev-arrow';
+  prevArrow.innerHTML = '↩';
+  prevArrow.style.display = 'none';
+  prevArrow.onclick = previousDialogue;
+  
   container.innerHTML = '';
   container.appendChild(content);
+  container.appendChild(prevArrow);
   container.appendChild(arrow);
   
   return content;
@@ -132,10 +140,20 @@ function createDialogueContent() {
 
 function showNextArrow() {
   const arrow = document.getElementById('next-arrow');
+  const prevArrow = document.getElementById('prev-arrow');
+  
   if (arrow && currentDialogueIndex < dialogues.length - 1) {
     arrow.style.display = 'block';
     setTimeout(() => {
       arrow.classList.add('visible');
+    }, 100);
+  }
+  
+  // Mostrar botón de retroceso si no estamos en el primer diálogo
+  if (prevArrow && currentDialogueIndex > 0) {
+    prevArrow.style.display = 'block';
+    setTimeout(() => {
+      prevArrow.classList.add('visible');
     }, 100);
   }
   // No mostrar firma en el último diálogo
@@ -145,9 +163,14 @@ function nextDialogue() {
   currentDialogueIndex++;
   if (currentDialogueIndex < dialogues.length) {
     const arrow = document.getElementById('next-arrow');
+    const prevArrow = document.getElementById('prev-arrow');
     if (arrow) {
       arrow.classList.remove('visible');
       arrow.style.display = 'none';
+    }
+    if (prevArrow) {
+      prevArrow.classList.remove('visible');
+      prevArrow.style.display = 'none';
     }
     showDedicationText();
   } else {
@@ -157,6 +180,23 @@ function nextDialogue() {
     if (arrow) {
       arrow.style.display = 'none';
     }
+  }
+}
+
+function previousDialogue() {
+  if (currentDialogueIndex > 0) {
+    currentDialogueIndex--;
+    const arrow = document.getElementById('next-arrow');
+    const prevArrow = document.getElementById('prev-arrow');
+    if (arrow) {
+      arrow.classList.remove('visible');
+      arrow.style.display = 'none';
+    }
+    if (prevArrow) {
+      prevArrow.classList.remove('visible');
+      prevArrow.style.display = 'none';
+    }
+    showDedicationText();
   }
 }
 
